@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b38">
+<title>Wetterfest durch Niederländisch · Lernroute PNW</title>
+<style>
+  :root{--ink:#183b38;--deep:#102b2b;--moss:#54745c;--fern:#83a17d;--mist:#e8eee8;--paper:#fbf8ef;--sand:#e7d8b8;--rust:#bb6944;--gold:#e8bb64;--muted:#60716c;--white:#fffdf7;--line:#cbd6cc;--shadow:0 16px 42px #102b2b17;--radius:22px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{margin:0;color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper)}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(18px,5vw,68px);background:#fbf8efed;backdrop-filter:blur(12px);border-bottom:1px solid #dfe5dc}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--ink);color:#e5c27a;font-size:19px}
+  .top-actions{display:flex;gap:10px;align-items:center}.quiet-btn,.primary-btn,.soft-btn{border:0;border-radius:999px;padding:10px 15px;font-weight:750}.quiet-btn{background:transparent;color:var(--ink);border:1px solid var(--line)}.primary-btn{background:var(--ink);color:var(--white)}.soft-btn{background:#e8eee8;color:var(--ink)}button:hover{transform:translateY(-1px)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .hero{position:relative;overflow:hidden;padding:clamp(46px,8vw,104px) clamp(20px,7vw,100px) 68px;color:var(--white);background:linear-gradient(112deg,#183b38 0%,#224a43 53%,#456b59 100%);isolation:isolate}
+  .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 82% 18%,#a9c8b03a,transparent 30%),linear-gradient(165deg,transparent 0 49%,#102b2b70 50% 70%,transparent 71%)}
+  .hero-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}
+  .eyebrow{font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:850;color:#e8c879}.hero h1{max-width:760px;margin:12px 0 18px;font:clamp(2.6rem,6.4vw,5.1rem)/.99 Georgia,serif;letter-spacing:-.045em}.hero p{max-width:660px;color:#e3ece4;font-size:1.12rem}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tag{padding:7px 12px;border:1px solid #dbe8df4a;border-radius:999px;background:#ffffff0b;font-size:.86rem;color:#edf5ee}
+  .landscape{width:100%;max-width:500px;justify-self:end;filter:drop-shadow(0 18px 22px #091c1c50)}.hero.night{background:linear-gradient(120deg,#172e42,#293d59 60%,#526880)}.hero.night:before{background:radial-gradient(ellipse at 80% 16%,#c4d6ff40,transparent 29%),linear-gradient(165deg,transparent 0 49%,#102b2b68 50% 70%,transparent 71%)}
+  main{max-width:1160px;margin:auto;padding:32px clamp(18px,4vw,42px) 90px}
+  .dashboard{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:-3px}
+  .panel,.section-card{border:1px solid #dce4dc;border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}.panel{padding:22px 24px}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.panel h2,.panel h3{margin:0;font:1.45rem Georgia,serif}.subtle{font-size:.9rem;color:var(--muted)}
+  .progress-track{height:10px;margin:16px 0 7px;background:#e7ede6;border-radius:99px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--moss),#c09552);border-radius:99px;transition:width .3s}.goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;margin-top:16px}.goal{display:flex;gap:10px;align-items:flex-start;color:#425b53;font-size:.94rem}.goal input{accent-color:var(--moss);margin-top:5px;width:17px;height:17px;flex:none}.weather-panel{display:flex;flex-direction:column;justify-content:space-between;background:#eaf0e9}.weather-icon{font-size:2rem}.weather-panel strong{font:1.4rem Georgia,serif}.weather-panel p{margin:4px 0 18px;color:var(--muted)}
+  .route{display:flex;gap:9px;overflow:auto;padding:24px 2px 6px;scrollbar-width:thin}.route a{flex:none;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fffdf7;font-size:.9rem;font-weight:750;transition:.18s}.route a:hover{background:#e8eee8;border-color:var(--moss)}
+  .section-card{margin-top:26px;padding:clamp(21px,4vw,38px);scroll-margin-top:90px}.section-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.section-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:13px;background:#e6ede5;color:var(--moss);font-weight:850}.section-title{display:flex;gap:13px;align-items:center}.section-title h2{margin:0;font:clamp(1.45rem,3vw,2rem)/1.15 Georgia,serif}.section-kicker{display:block;color:var(--rust);font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;font-weight:850;margin-bottom:4px}.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note{padding:18px;border-radius:16px;background:#f1f5f0}.note.warm{background:#f8f0df}.note h3{margin:0 0 8px;font-size:1.05rem}.note p:last-child{margin-bottom:0}.note p:first-child{margin-top:0}.lead{font-size:1.04rem;color:#405d53}.mini-label{display:block;margin:0 0 7px;color:var(--muted);font-size:.75rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #dce4dc;vertical-align:top}th{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}tr:last-child td{border-bottom:0}.highlight-row{background:#f7f0dc}.highlight-row td:first-child{font-weight:850;color:#9a542d}
+  .formula{display:inline-block;padding:6px 10px;border-radius:9px;background:#e5ede6;font-weight:800;color:#284f42}.example{padding:14px 16px;border-left:3px solid var(--rust);border-radius:0 12px 12px 0;background:#fff8e9;font-size:1rem}.example strong{font:1.18rem Georgia,serif}.muted{color:var(--muted)}.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{padding:5px 9px;border-radius:8px;background:#e9eee8;font-size:.85rem}
+  .steps{counter-reset:step;display:grid;gap:11px}.step{position:relative;padding:13px 15px 13px 50px;border-radius:14px;background:#f1f5f0}.step:before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--ink);color:white;font-size:.8rem;font-weight:800}.step strong{display:block}.two-col-table{display:grid;grid-template-columns:1fr 1fr;gap:18px}.vocab-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0 6px}.vocab-tools input{min-width:220px;flex:1;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#fffdf7;color:var(--ink)}
+  .quiz{display:grid;gap:12px}.question{padding:16px;border:1px solid #dce4dc;border-radius:15px;background:#fcfcf7}.question legend{padding:0 5px;font-weight:800}.answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.answer{border:1px solid #d4dfd5;border-radius:999px;padding:7px 12px;background:#fff;color:var(--ink);font-size:.92rem}.answer.selected{background:#e2eee4;border-color:#587d61}.answer.correct{background:#dcede0;border-color:#4b7956}.answer.wrong{background:#fae3d8;border-color:#b65d3c}.feedback{min-height:1.2em;margin:8px 0 0;font-size:.9rem;color:var(--muted)}
+  .listenbox{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;padding:17px;border-radius:15px;background:#eaf0e9}.listenbox .primary-btn{white-space:nowrap}.transcript{margin-top:13px;padding:14px 16px;border-radius:13px;background:#fff8e9}.transcript[hidden]{display:none}.prompt-list{display:grid;gap:9px;padding-left:22px}.poem{margin:0;padding:24px;border-radius:16px;background:#183b38;color:#f6f1df;font:1.2rem/1.9 Georgia,serif;white-space:pre-line}.poem-note{font-size:.85rem;color:var(--muted)}
+  .flashcard{min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;border-radius:17px;background:linear-gradient(145deg,#e8eee8,#f7f0df);cursor:pointer;transition:transform .22s}.flashcard:hover{transform:scale(1.01)}.flash-main{font:clamp(1.7rem,4vw,2.4rem) Georgia,serif}.flash-sub{color:var(--muted)}.flash-controls{display:flex;gap:9px;justify-content:center;margin-top:12px}.score{padding:12px 15px;border-radius:12px;background:#e9eee8;font-weight:800}.footer{margin-top:32px;padding:24px;text-align:center;color:#718079;font-size:.88rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .starter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.starter-card{padding:16px;border:1px solid #dce4dc;border-radius:15px;background:#fcfcf7}.starter-card h3{margin:0 0 8px;font:1.12rem Georgia,serif}.starter-card ul{margin:0;padding-left:19px}.starter-card li{padding:3px 0}.dutch-line{font-style:italic;color:#254d41}.starter-translation{display:block;color:var(--muted);font-size:.84rem;font-style:normal}.source-note{margin-top:14px;padding-top:12px;border-top:1px solid #dce4dc;color:var(--muted);font-size:.82rem}.source-note a{color:#315e4d}
+  @media(max-width:800px){.hero-grid,.dashboard,.content-grid,.two-col-table{grid-template-columns:1fr}.landscape{max-width:440px;justify-self:center;grid-row:1}.hero-grid{gap:4px}.hero-copy{grid-row:2}.goal-grid{grid-template-columns:1fr}.weather-panel{min-height:160px}.section-top{align-items:flex-start}.topbar{padding-inline:16px}.brand-name{display:none}}
+  @media(max-width:480px){.hero{padding-top:38px}.landscape{max-height:180px}.section-card{padding:20px 16px}.panel{padding:18px}.listenbox{grid-template-columns:1fr}.starter-grid{grid-template-columns:1fr}.top-actions .quiet-btn{padding:8px 11px;font-size:.86rem}th,td{padding:8px 6px;font-size:.85rem}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Hauptnavigation">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">FIELD GUIDE · NEDERLANDS</span></div>
+  <div class="top-actions"><button class="quiet-btn" id="weatherToggle" type="button" aria-pressed="false">☁ Nebel lichten</button><a class="primary-btn" href="#quiz" style="text-decoration:none">Zum Kurzcheck ↓</a></div>
+</nav>
+<header class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Lernroute 01 · Pacific Northwest</div>
+      <h1>Wetterfest durch Niederländisch</h1>
+      <p>Sechs Lernziele, eine Route: von den Zeiten bis zum Gedicht. Geh in deinem Tempo durch die Landschaft und hake ab, was schon sitzt.</p>
+      <div class="hero-tags"><span class="tag">🌲 Cascade Range</span><span class="tag">🌧 Salish Sea</span><span class="tag">🪶 Eigenes Tempo</span></div>
+    </div>
+    <svg class="landscape" viewBox="0 0 520 300" role="img" aria-label="Illustration von Tannen, Bergen und einer regnerischen Küste">
+      <circle cx="390" cy="60" r="34" fill="#e8bb64" opacity=".9"/><path d="M0 184 96 76l85 108 81-133 104 133 72-87 82 87v116H0Z" fill="#8ea994"/><path d="m142 134 39 50h-80Zm78-21 42-61 43 61-26-12-17 22-18-22-20 12Zm134 31 12-15 12 15-12-7Z" fill="#f2eee0"/><path d="M0 211q82-27 158 0t154 0 208 0v89H0Z" fill="#477b78"/><path d="M0 240q80-22 158 0t154 0 208 0" fill="none" stroke="#b2d1bd" stroke-width="4" opacity=".8"/><g fill="#173b38"><path d="m35 245 26-61 26 61H72l18 37H32l18-37Z"/><path d="m103 254 22-51 22 51h-13l15 30h-46l14-30Z"/><path d="m419 247 26-62 26 62h-16l18 39h-55l17-39Z"/><path d="m469 261 19-44 20 44h-12l13 27h-41l13-27Z"/></g><g stroke="#e9f0e8" stroke-width="3" opacity=".75"><path d="m328 18-9 24m-15-9-9 24m57-37-9 24m21 2-9 24m-12-7-8 22"/></g><path d="M0 286q120-12 250 0t270 0v14H0Z" fill="#183b38"/></svg>
+  </div>
+</header>
+<main>
+  <section class="dashboard" aria-label="Lernfortschritt">
+    <div class="panel">
+      <div class="panel-head"><div><span class="mini-label">Deine Route</span><h2 id="progressText">0 von 6 Zielen abgehakt</h2></div><button class="quiet-btn" id="resetProgress" type="button" title="Fortschritt zurücksetzen">Zurücksetzen</button></div>
+      <div class="progress-track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="goal-grid">
+        <label class="goal"><input type="checkbox" data-goal="0"><span>Ich kann die Zeiten passend verwenden, besonders das <em>plusquamperfectum</em>.</span></label>
+        <label class="goal"><input type="checkbox" data-goal="1"><span>Ich kann Informationen aus einem Hör- oder Sehfragment entnehmen.</span></label>
+        <label class="goal"><input type="checkbox" data-goal="2"><span>Ich kenne flämische Wörter und gebräuchliche Entsprechungen.</span></label>
+        <label class="goal"><input type="checkbox" data-goal="3"><span>Ich finde die wichtigsten Informationen in einem Sachtext.</span></label>
+        <label class="goal"><input type="checkbox" data-goal="4"><span>Ich kann ein Gedicht erfahrungsorientiert untersuchen.</span></label>
+        <label class="goal"><input type="checkbox" data-goal="5"><span>Ich kann den <em>conditionalis</em> passend verwenden.</span></label>
+      </div>
+    </div>
+    <aside class="panel weather-panel"><div><div class="weather-icon" aria-hidden="true">🌦️</div><strong>Dein Lernwetter</strong><p id="weatherText">Leichter Küstenregen: perfekt für eine Etappe nach der anderen.</p></div><button class="soft-btn" type="button" id="startRoute">Route starten ↓</button></aside>
+  </section>
+  <nav class="route" aria-label="Lernziele"><a href="#zeiten">01 · Zeiten</a><a href="#luisteren">02 · Hören & Sehen</a><a href="#vlaams">03 · Vlaams</a><a href="#tekst">04 · Sachtext</a><a href="#gedicht">05 · Gedicht</a><a href="#conditionalis">06 · Conditionalis</a><a href="#quiz">✦ Kurzcheck</a></nav>
+
+  <section class="section-card" id="zeiten">
+    <div class="section-top"><div class="section-title"><span class="section-num">01</span><div><span class="section-kicker">Wetterlagen der Grammatik</span><h2>Die Zeiten – und was vorher geschah</h2></div></div><span class="chip">Fokus: plusquamperfectum</span></div>
+    <p class="lead">Denk an eine Wanderung: Wo stehst du gerade auf der Zeitlinie? Ist etwas schon vorher passiert? Genau dafür ist das <em>plusquamperfectum</em> da.</p>
+    <div class="content-grid">
+      <div>
+        <table><thead><tr><th>Zeit</th><th>Bildung</th><th>Beispiel</th></tr></thead><tbody>
+          <tr><td><strong>Onvoltooid tegenwoordige tijd</strong><br><span class="muted">OTT · Gegenwart</span></td><td>Stamm + Endung</td><td><em>Ik wandel.</em></td></tr>
+          <tr><td><strong>Onvoltooid verleden tijd</strong><br><span class="muted">OVT · Vergangenheit</span></td><td>Stamm + <em>-te/-de</em> oder unregelmäßig</td><td><em>Ik wandelde.</em></td></tr>
+          <tr><td><strong>Voltooid tegenwoordige tijd</strong><br><span class="muted">VTT · Perfekt</span></td><td><em>hebben/zijn</em> + Partizip</td><td><em>Ik heb gewandeld.</em></td></tr>
+          <tr class="highlight-row"><td><strong>Voltooid verleden tijd</strong><br><span class="muted">VVT · Plusquamperfekt</span></td><td><em>had/was</em> + Partizip</td><td><em>Ik had gewandeld.</em></td></tr>
+          <tr><td><strong>Toekomende tijd</strong><br><span class="muted">Futur</span></td><td><em>zal/zullen</em> + Infinitiv</td><td><em>Ik zal wandelen.</em></td></tr>
+          <tr><td><strong>Conditionalis</strong><br><span class="muted">würde-Form</span></td><td><em>zou/zouden</em> + Infinitiv</td><td><em>Ik zou wandelen.</em></td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <div class="note warm"><span class="mini-label">Der wichtigste Zeitanker</span><h3>Das Plusquamperfekt liegt vor einem anderen Vergangenheitsmoment.</h3><p><strong>Toen de regen begon, hadden we de tent al opgezet.</strong><br><span class="muted">Als der Regen begann, hatten wir das Zelt schon aufgebaut.</span></p><p>Erst: Zelt aufbauen. Danach: Regen begann. Das frühere Ereignis bekommt <em>had/was + Partizip</em>.</p></div>
+        <div class="note" style="margin-top:14px"><h3>Merke dir die Hilfsverben</h3><p><span class="formula">hebben → had</span> &nbsp; <span class="formula">zijn → was</span></p><p class="muted">Bei Bewegungs- oder Zustandswechselverben steht häufig <em>zijn</em>: <em>Ik was aangekomen.</em> Viele Verben bilden das Perfekt mit <em>hebben</em>: <em>Ik had gegeten.</em></p></div>
+        <div class="example" style="margin-top:14px"><strong>Mini-Check</strong><br><em>Voordat de zon onderging, ___ we de waterval bereikt.</em><br>Was passierte zuerst? <button class="soft-btn reveal" data-target="tenseAnswer" type="button" style="margin-top:9px">Lösung ansehen</button><div id="tenseAnswer" hidden><strong>hadden</strong> — <em>bereiken</em> steht hier mit <em>hebben</em>: <em>hadden bereikt</em>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="luisteren">
+    <div class="section-top"><div class="section-title"><span class="section-num">02</span><div><span class="section-kicker">Aufmerksam wie am Tidepool</span><h2>Hören oder Sehen: Informationen herausfiltern</h2></div></div></div>
+    <div class="content-grid">
+      <div class="steps">
+        <div class="step"><strong>Vorher: Auftrag lesen</strong>Was sollst du finden – Ort, Grund, Reihenfolge, Meinung? Lies Fragen und Titel zuerst.</div>
+        <div class="step"><strong>Beim ersten Hören: Überblick</strong>Notiere Thema und Situation. Nicht bei jedem unbekannten Wort anhalten.</div>
+        <div class="step"><strong>Beim zweiten Hören: Belege sammeln</strong>Achte auf Namen, Zahlen, Zeitwörter und Signalwörter wie <em>omdat</em> (weil), <em>daarna</em> (danach), <em>maar</em> (aber).</div>
+        <div class="step"><strong>Danach: knapp antworten</strong>Beantworte die Frage mit den relevanten Fakten. Bei Video helfen auch Bild, Mimik und Einblendungen.</div>
+      </div>
+      <div>
+        <div class="listenbox"><button class="primary-btn" id="listenBtn" type="button">▶ Hörtext abspielen</button><span>Hör dir den kurzen niederländischen Feldbericht zweimal an. Beim ersten Mal: Thema. Beim zweiten: Ort und Grund.</span></div>
+        <div class="transcript" id="transcript" hidden><strong>Hörtext</strong><p id="listenText" lang="nl">Zaterdagochtend vertrokken Noor en haar broer vroeg naar het Olympic National Park. Ze wilden de kustroute lopen, maar door de harde wind kozen ze voor een kort pad door het regenwoud. Onderweg zagen ze varens, hoge sparren en een Roosevelt-wapiti. Om vier uur waren ze terug bij de auto.</p><small class="muted">Wenn keine niederländische Stimme verfügbar ist, lies den Text selbst vor oder lass ihn dir von einer Person vorlesen.</small></div>
+        <div class="note warm" style="margin-top:14px"><h3>Notizen wie ein Field Researcher</h3><p><strong>Wer?</strong> __________ &nbsp; <strong>Wo?</strong> __________<br><strong>Was änderte sich?</strong> __________<br><strong>Warum?</strong> __________</p><button class="soft-btn reveal" data-target="listenAnswer" type="button">Musterantwort anzeigen</button><div id="listenAnswer" hidden class="muted" style="margin-top:8px">Noor und ihr Bruder waren im Olympic National Park. Wegen des starken Winds wählten sie statt der Küstenroute einen kurzen Weg durch den Regenwald.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-card" id="vlaams">
+    <div class="section-top"><div class="section-title"><span class="section-num">03</span><div><span class="section-kicker">Wortschatz aus zwei Regionen</span><h2>Vlaams und Nederlands: gleiche Sprache, andere Wörter</h2></div></div></div>
+    <p class="lead">Kurz erklärt: In Flandern und den Niederlanden spricht man Niederländisch. „Vlaams“ ist ein Sammelbegriff für belgische Varianten des Niederländischen. Die Sprache ist dieselbe; auffällig sind vor allem Akzent und Wortschatz. Es gibt außerdem regionale und umgangssprachliche Formen.</p>
+    <div class="content-grid">
+      <div class="note warm"><span class="mini-label">Was ist gleich, was anders?</span><h3>Eine Sprache mit mehreren Varianten</h3><p>Die gemeinsame Standardsprache ist sehr ähnlich. Viele Wörter und die Rechtschreibung sind gleich. Im Alltag hörst du aber oft eine andere Aussprache und andere Wörter. Auch innerhalb Flanderns und innerhalb der Niederlande gibt es regionale Unterschiede.</p><p><strong>Wichtig:</strong> Ein Wort kann in Belgien ganz normal sein, aber in einem formellen Schultext weniger passend. Manche Wörter sind belgische Standardsprache; andere sind vor allem gesprochen oder regional.</p></div>
+      <div class="note"><span class="mini-label">Drei auffällige Unterschiede</span><h3>Wortwahl · Aussprache · Umgangssprache</h3><p><strong>Wortwahl:</strong> <em>microgolfoven</em> in Belgien, <em>magnetron</em> in den Niederlanden.</p><p><strong>Aussprache:</strong> Man erkennt oft einen belgischen oder niederländischen Akzent; es gibt aber keinen einzigen „flämischen“ Klang.</p><p><strong>Gesprochene Formen:</strong> In Teilen Flanderns hört man informell <em>ge/gij</em> („du“): <em>Ge zijt moe.</em> Die sichere Standardform ist <em>Je bent moe.</em></p></div>
+    </div>
+    <div class="vocab-tools"><label class="sr-only" for="vocabSearch">Wortschatz durchsuchen</label><input id="vocabSearch" type="search" placeholder="Wort suchen, z. B. goesting …"><span class="subtle" id="vocabCount">12 Wortpaare</span></div>
+    <div class="two-col-table"><div><table id="vocabTable"><thead><tr><th>In Flandern oft</th><th>In den Niederlanden oft</th><th>Bedeutung und Hinweis</th></tr></thead><tbody>
+      <tr data-words="goesting zin trek lust"><td><strong>goesting</strong></td><td>zin / trek</td><td>Lust, Appetit; oft gesprochen, nicht von allen als Standardsprache akzeptiert.</td></tr>
+      <tr data-words="plezant leuk plezierig"><td><strong>plezant</strong></td><td>leuk</td><td>schön, nett, unterhaltsam; besonders umgangssprachlich bekannt.</td></tr>
+      <tr data-words="seffens straks zo meteen"><td><strong>seffens</strong></td><td>straks / zo meteen</td><td>gleich oder in Kürze; eher gesprochen.</td></tr>
+      <tr data-words="frigo koelkast ijskast"><td><strong>frigo</strong></td><td>koelkast / ijskast</td><td>Kühlschrank; in Belgien oft gesprochen, aber laut Taaladvies kein Standardwort.</td></tr>
+      <tr data-words="microgolfoven microgolf magnetron"><td><strong>microgolfoven / microgolf</strong></td><td>magnetron</td><td>Mikrowelle; <em>microgolfoven</em> ist Standard in Belgien.</td></tr>
+      <tr data-words="confituur jam"><td><strong>confituur</strong></td><td>jam</td><td>Fruchtaufstrich; gebräuchliches belgisches Standardwort.</td></tr>
+      <tr data-words="gsm mobiel mobieltje mobiele telefoon"><td><strong>gsm</strong></td><td>mobiel / mobieltje</td><td>Handy; in Belgien sehr gebräuchlich.</td></tr>
+      <tr data-words="appelsien sinaasappel"><td><strong>appelsien</strong></td><td>sinaasappel</td><td>Orange; in Belgien oft gesprochen, die Akzeptanz ist unterschiedlich.</td></tr>
+      <tr data-words="kot studentenkamer"><td><strong>kot</strong></td><td>studentenkamer</td><td>Studentenzimmer bzw. studentische Unterkunft.</td></tr>
+      <tr data-words="voormiddag ochtend morgen"><td><strong>voormiddag</strong></td><td>ochtend</td><td>Vormittag; Zeitraum vor Mittag.</td></tr>
+      <tr data-words="ajuin ui"><td><strong>ajuin</strong></td><td>ui</td><td>Zwiebel; regional/umgangssprachlich gebräuchlich.</td></tr>
+      <tr data-words="tas kopje tas handtas"><td><strong>tas</strong> (Tasse)</td><td>kopje</td><td>Achtung: In Flandern oft „Tasse“, in den Niederlanden meist „Tasche“.</td></tr>
+    </tbody></table></div><div>
+      <div class="note"><span class="mini-label">So klingt es im Kontext</span><h3>Vergleiche die ganzen Sätze</h3><p><em>Ik heb goesting in een warme wafel.</em><br><span class="muted">Belgisch-Niederländisch: Ich habe Lust auf eine warme Waffel.</span><br><em>Ik heb zin in een warme wafel.</em><br><span class="muted">In den Niederlanden ebenfalls: Ich habe Lust auf eine warme Waffel.</span></p><p><em>De microgolfoven staat in de keuken.</em><br><span class="muted">In Belgien: Die Mikrowelle steht in der Küche.</span><br><em>De magnetron staat in de keuken.</em><br><span class="muted">In den Niederlanden: Die Mikrowelle steht in der Küche.</span></p></div>
+      <div class="note warm" style="margin-top:14px"><h3>Merksatz für die Schule</h3><p>Verstehe regionale Wörter aus dem Zusammenhang. Beim eigenen Schreiben kannst du dich an den Wörtern aus deinem Unterricht orientieren; mit <em>zin</em>, <em>koelkast</em> und <em>magnetron</em> wirst du überall verstanden.</p><div class="source-note">Weiterlesen: <a href="https://www.taalunie.org/kennisbank/veelgestelde-vragen" target="_blank" rel="noreferrer">Taalunie: Sind Niederländisch und Vlaams dieselbe Sprache?</a> · <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/woordgebruik/standaardtaal/standaardtaal-verschillen-tussen-belgie-en-nederland" target="_blank" rel="noreferrer">Taaladvies Vlaanderen: Unterschiede zwischen Belgien und den Niederlanden</a> · <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/microgolfoven-magnetron" target="_blank" rel="noreferrer">microgolfoven / magnetron</a> · <a href="https://taaladvies.net/frigo-of-ijskast-of-koelkast/" target="_blank" rel="noreferrer">frigo / koelkast</a></div></div>
+    </div></div>
+  </section>
+
+  <section class="section-card" id="tekst">
+    <div class="section-top"><div class="section-title"><span class="section-num">04</span><div><span class="section-kicker">Sachtext lesen</span><h2>Hauptinformation erkennen, Details sortieren</h2></div></div></div>
+    <div class="content-grid">
+      <div class="note warm"><span class="mini-label">Mini-Sachtext · Nederlands</span><p lang="nl"><strong>Het gematigde regenwoud van de Pacific Northwest</strong><br>Langs de kust van Washington en British Columbia valt veel regen. Daardoor groeien er hoge douglassparren, ceders en varens. De bodem houdt water vast en veel kleine dieren vinden er beschutting. Bezoekers blijven op de paden om kwetsbare planten en natte bosgrond te beschermen.</p></div>
+      <div><div class="steps">
+        <div class="step"><strong>1 · Thema in één Satz</strong>Worum geht der ganze Text? Titel und wiederkehrende Begriffe helfen.</div>
+        <div class="step"><strong>2 · Fakten markieren</strong>Wer oder was? Wo? Warum? Welche Folge oder Maßnahme?</div>
+        <div class="step"><strong>3 · Hauptsache von Beispiel trennen</strong>Die Hauptinformation trägt den Text. Einzelne Arten oder Details stützen sie.</div>
+        <div class="step"><strong>4 · Mit eigenen Worten sagen</strong>Eine kurze Zusammenfassung zeigt, ob du den Sinn erfasst hast.</div>
+      </div><button class="soft-btn reveal" data-target="textAnswer" type="button" style="margin-top:14px">Musterlösung ansehen</button><div id="textAnswer" hidden class="note" style="margin-top:10px"><strong>Kernaussage:</strong> Im regenreichen Küstenregenwald des pazifischen Nordwestens gedeihen hohe Pflanzen; Besucher sollen auf Wegen bleiben, um den empfindlichen Boden und Pflanzen zu schützen.</div></div>
+    </div>
+  </section>
+
+  <section class="section-card" id="gedicht">
+    <div class="section-top"><div class="section-title"><span class="section-num">05</span><div><span class="section-kicker">Erst erleben, dann deuten</span><h2>Ein Gedicht erfahrungsorientiert analysieren</h2></div></div></div>
+    <div class="content-grid">
+      <div><p class="poem" lang="nl">De mist hangt laag tussen de sparren,
+een druppel tikt op mijn mouw.
+Verderop ademt de stille zee—
+ik loop langzamer dan de regen.</p><p class="poem-note">Eigenes Übungsgedicht für diesen Lernzettel.</p><div class="note warm"><h3>Erste Reaktion – ohne Fachwörter</h3><p>Welche Stimmung spürst du? Was hörst, siehst oder fühlst du beim Lesen? Welche Zeile bleibt hängen?</p></div></div>
+      <div class="steps">
+        <div class="step"><strong>Wahrnehmen</strong>Schreib deine spontane Stimmung und Sinneseindrücke auf.</div>
+        <div class="step"><strong>Beobachten</strong>Achte auf Wortwahl, Wiederholung, Klang, Zeilenumbrüche und Bilder.</div>
+        <div class="step"><strong>Deuten</strong>Welche Wirkung entsteht? Was könnte Nebel, Tropfen oder das langsamere Gehen bedeuten?</div>
+        <div class="step"><strong>Belegen</strong>Verknüpfe jede Deutung mit einer konkreten Zeile oder einem Wort.</div>
+        <div class="step"><strong>Zusammenführen</strong>Zeige, wie Sprache und Form deine erste Reaktion auslösen oder verändern.</div>
+      </div>
+    </div>
+    <div class="note warm" style="margin-top:16px"><strong>So baust du deine Antwort:</strong> Starte mit deiner Reaktion. Beschreibe dann ein konkretes Wort oder Bild. Erkläre seine Wirkung und belege deine Deutung mit einer Zeile.</div>
+    <div class="starter-grid" lang="nl">
+      <article class="starter-card"><h3>1 · Meine erste Reaktion</h3><ul>
+        <li><span class="dutch-line">Bij het lezen voel ik me ..., omdat ...</span><span class="starter-translation">Beim Lesen fühle ich mich …, weil …</span></li>
+        <li><span class="dutch-line">De sfeer in dit gedicht vind ik ..., want ...</span><span class="starter-translation">Die Stimmung in diesem Gedicht finde ich …, denn …</span></li>
+        <li><span class="dutch-line">Het beeld dat mij het meest bijblijft, is ..., omdat ...</span><span class="starter-translation">Das Bild, das mir am stärksten im Gedächtnis bleibt, ist …, weil …</span></li>
+      </ul></article>
+      <article class="starter-card"><h3>2 · Sinneseindrücke beschreiben</h3><ul>
+        <li><span class="dutch-line">Ik zie / hoor / voel ... wanneer ik de woorden ... lees.</span><span class="starter-translation">Ich sehe / höre / fühle …, wenn ich die Wörter … lese.</span></li>
+        <li><span class="dutch-line">De woorden ... roepen bij mij een beeld op van ...</span><span class="starter-translation">Die Wörter … rufen bei mir das Bild von … hervor.</span></li>
+        <li><span class="dutch-line">De regel „...” doet me denken aan ...</span><span class="starter-translation">Die Zeile „…“ erinnert mich an …</span></li>
+      </ul></article>
+      <article class="starter-card"><h3>3 · Sprache und Form beobachten</h3><ul>
+        <li><span class="dutch-line">De dichter gebruikt het woord ... om ...</span><span class="starter-translation">Der Dichter / die Dichterin verwendet das Wort …, um …</span></li>
+        <li><span class="dutch-line">De korte / lange regels zorgen voor een ... tempo.</span><span class="starter-translation">Die kurzen / langen Zeilen sorgen für ein … Tempo.</span></li>
+        <li><span class="dutch-line">De herhaling van ... benadrukt ...</span><span class="starter-translation">Die Wiederholung von … hebt … hervor.</span></li>
+        <li><span class="dutch-line">Door het beeld / de vergelijking van ... lijkt ...</span><span class="starter-translation">Durch das Bild / den Vergleich mit … wirkt …</span></li>
+      </ul></article>
+      <article class="starter-card"><h3>4 · Deuten und Belege nennen</h3><ul>
+        <li><span class="dutch-line">Volgens mij gaat het gedicht over ...</span><span class="starter-translation">Meiner Meinung nach handelt das Gedicht von …</span></li>
+        <li><span class="dutch-line">Het beeld van ... kan staan voor ...</span><span class="starter-translation">Das Bild von … kann für … stehen.</span></li>
+        <li><span class="dutch-line">Dat blijkt uit de regel „...”, waarin ...</span><span class="starter-translation">Das zeigt sich in der Zeile „…“, in der …</span></li>
+        <li><span class="dutch-line">Deze woorden ondersteunen mijn idee, omdat ...</span><span class="starter-translation">Diese Wörter stützen meine Deutung, weil …</span></li>
+      </ul></article>
+      <article class="starter-card"><h3>5 · Zum Schluss zusammenführen</h3><ul>
+        <li><span class="dutch-line">Al met al laat het gedicht zien dat ...</span><span class="starter-translation">Alles in allem zeigt das Gedicht, dass …</span></li>
+        <li><span class="dutch-line">Door ... ontstaat er een ... sfeer.</span><span class="starter-translation">Durch … entsteht eine … Stimmung.</span></li>
+        <li><span class="dutch-line">Mijn eerste indruk wordt bevestigd / veranderd door ...</span><span class="starter-translation">Mein erster Eindruck wird durch … bestätigt / verändert.</span></li>
+      </ul></article>
+      <article class="starter-card"><h3>Beispiel für einen Anfang</h3><p class="dutch-line">Bij het lezen voel ik rust, maar ook een beetje weemoed. De regel „Verderop ademt de stille zee” blijft mij bij, omdat de zee hier als iets levends wordt voorgesteld. Daardoor ontstaat een stille, bijna dromerige sfeer.</p><span class="starter-translation">Beim Lesen empfinde ich Ruhe, aber auch ein wenig Wehmut. Die Zeile … bleibt mir im Gedächtnis, weil …</span></article>
+    </div>
+  </section>
+
+  <section class="section-card" id="conditionalis">
+    <div class="section-top"><div class="section-title"><span class="section-num">06</span><div><span class="section-kicker">Möglichkeiten statt Tatsachen</span><h2>Der conditionalis: zou / zouden + Infinitiv</h2></div></div></div>
+    <div class="content-grid">
+      <div><div class="note"><span class="mini-label">Bauplan</span><h3><span class="formula">zou / zouden + Infinitiv</span></h3><p><strong>Ik zou de kust bezoeken.</strong><br><span class="muted">Ich würde die Küste besuchen.</span></p><p><strong>Wij zouden langer blijven.</strong><br><span class="muted">Wir würden länger bleiben.</span></p></div><div class="note warm" style="margin-top:14px"><h3>Wunsch oder Bedingung</h3><p><em>Als ik meer tijd had, zou ik naar de waterval wandelen.</em><br><span class="muted">Wenn ich mehr Zeit hätte, würde ich zum Wasserfall wandern.</span></p><p>Nach <em>als</em> steht hier die Bedingung; im Hauptsatz kommt die <em>zou</em>-Form.</p></div></div>
+      <div><span class="mini-label">Häufige Stolperstellen</span><div class="steps">
+        <div class="step"><strong>Infinitiv bleibt ganz</strong><em>zou wandelen</em>, nicht <em>zou wandelde</em>.</div>
+        <div class="step"><strong>Passendes Subjekt</strong><em>ik zou</em>; <em>wij/jullie/zij zouden</em>.</div>
+        <div class="step"><strong>Unregelmäßiger Stamm im Bedingungssatz</strong><em>Als ik tijd had …</em> — nicht mit der deutschen Form Wort für Wort übersetzen.</div>
+      </div><div class="example" style="margin-top:14px"><strong>Mach den Satz fertig:</strong><br><em>Als het morgen droog was, ___ we naar het strand ___.</em><div class="answers" data-inline="conditional"><button class="answer" data-ok="true">zouden · gaan</button><button class="answer" data-ok="false">zullen · gingen</button></div><p class="feedback" aria-live="polite"></p></div></div>
+    </div>
+  </section>
+
+  <section class="section-card" id="quiz">
+    <div class="section-top"><div class="section-title"><span class="section-num">✦</span><div><span class="section-kicker">Letzter Aussichtspunkt</span><h2>Kurzcheck: Was sitzt schon?</h2></div></div><button class="quiet-btn" id="clearQuiz" type="button">Neu starten</button></div>
+    <p class="lead">Wähle pro Frage eine Antwort und lass dir direkt Rückmeldung geben.</p>
+    <div class="quiz" id="quizBox">
+      <fieldset class="question" data-correct="b"><legend>1. „Als der Wind aufkam, ___ wir den Weg schon gefunden.“</legend><div class="answers"><button class="answer" data-value="a">haben</button><button class="answer" data-value="b">hatten</button><button class="answer" data-value="c">würden</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+      <fieldset class="question" data-correct="a"><legend>2. Was ist in Flandern oft das Wort für „Lust“?</legend><div class="answers"><button class="answer" data-value="a">goesting</button><button class="answer" data-value="b">ajuin</button><button class="answer" data-value="c">frigo</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+      <fieldset class="question" data-correct="c"><legend>3. Was hilft dir beim ersten Hören am meisten?</legend><div class="answers"><button class="answer" data-value="a">Jedes unbekannte Wort sofort übersetzen</button><button class="answer" data-value="b">Nur einzelne Zahlen notieren</button><button class="answer" data-value="c">Thema und Situation erfassen</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+      <fieldset class="question" data-correct="b"><legend>4. Welche Form ist das Plusquamperfekt?</legend><div class="answers"><button class="answer" data-value="a">Ik heb gelopen.</button><button class="answer" data-value="b">Ik had gelopen.</button><button class="answer" data-value="c">Ik zou lopen.</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+      <fieldset class="question" data-correct="a"><legend>5. Was gehört zu einer erfahrungsorientierten Gedichtanalyse?</legend><div class="answers"><button class="answer" data-value="a">Erste Wirkung wahrnehmen und am Text belegen</button><button class="answer" data-value="b">Nur Reimschema benennen</button><button class="answer" data-value="c">Die eigene Reaktion weglassen</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+      <fieldset class="question" data-correct="c"><legend>6. Ergänze: „Ik ___ de kust bezoeken.“ (Ich würde die Küste besuchen.)</legend><div class="answers"><button class="answer" data-value="a">zal</button><button class="answer" data-value="b">had</button><button class="answer" data-value="c">zou</button></div><p class="feedback" aria-live="polite"></p></fieldset>
+    </div>
+    <div class="panel-head" style="margin-top:16px"><div class="score" id="quizScore" aria-live="polite">0 von 6 beantwortet</div><span class="subtle">Tipp: Ein Fehler ist nur ein Wegweiser zur passenden Etappe.</span></div>
+  </section>
+
+  <section class="section-card" id="karten">
+    <div class="section-top"><div class="section-title"><span class="section-num">↻</span><div><span class="section-kicker">Unterwegs wiederholen</span><h2>Blitzkarten</h2></div></div></div>
+    <div class="content-grid" style="align-items:center"><div><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="mini-label" id="flashKind">Grammatik</span><span class="flash-main" id="flashFront">had/was + …?</span><span class="flash-sub" id="flashBack" hidden>Partizip: Ik had gegeten · Ik was aangekomen.</span><span class="subtle">Karte antippen oder Enter drücken</span></div><div class="flash-controls"><button class="soft-btn" id="prevCard" type="button">← Zurück</button><button class="soft-btn" id="nextCard" type="button">Weiter →</button></div></div><div class="note warm"><h3>Dein Wiederholungsritual</h3><p>Erst laut antworten, dann Karte wenden. Sammle schwierige Begriffe für eine zweite Runde. Die Karte springt jedes Mal zu einer neuen Frage.</p><button class="primary-btn" id="markDone" type="button">Etappe als gelernt markieren</button></div></div>
+  </section>
+  <footer class="footer">Gebaut als Lernroute aus deinen sechs Lernzielen · Alle Übungen funktionieren direkt in dieser Datei.</footer>
+</main>
+<script>
+(()=>{
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const checks=$$('.goal input'), bar=$('#progressBar'), progressText=$('#progressText'), progress=$('.progress-track');
+  const saved=JSON.parse(localStorage.getItem('pnwStudyGoals')||'[]'); checks.forEach((c,i)=>c.checked=!!saved[i]);
+  function updateProgress(){const n=checks.filter(c=>c.checked).length;bar.style.width=(n/6*100)+'%';progressText.textContent=`${n} von 6 Zielen abgehakt`;progress.setAttribute('aria-valuenow',n);localStorage.setItem('pnwStudyGoals',JSON.stringify(checks.map(c=>c.checked)))}
+  checks.forEach(c=>c.addEventListener('change',updateProgress));updateProgress();
+  $('#resetProgress').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);updateProgress()});
+  $('#startRoute').addEventListener('click',()=>$('#zeiten').scrollIntoView({behavior:'smooth'}));
+  $$('.reveal').forEach(b=>b.addEventListener('click',()=>{const el=$('#'+b.dataset.target);el.hidden=!el.hidden;b.textContent=el.hidden?(b.dataset.closed||'Lösung ansehen'):'Lösung ausblenden'}));
+  $('#weatherToggle').addEventListener('click',e=>{const on=$('#hero').classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'☀ Sonne zurück':'☁ Nebel lichten';$('#weatherText').textContent=on?'Der Nebel ist weg: Die Bergkämme und dein nächster Lernschritt sind sichtbar.':'Leichter Küstenregen: perfekt für eine Etappe nach der anderen.'});
+  const search=$('#vocabSearch'), rows=$$('#vocabTable tbody tr');search.addEventListener('input',()=>{const term=search.value.toLocaleLowerCase('de');let n=0;rows.forEach(row=>{const show=(row.innerText+' '+row.dataset.words).toLocaleLowerCase('de').includes(term);row.hidden=!show;if(show)n++});$('#vocabCount').textContent=`${n} Wortpaar${n===1?'':'e'}`});
+  const listenText=$('#listenText').innerText;$('#listenBtn').addEventListener('click',()=>{const transcript=$('#transcript');transcript.hidden=false;if(!('speechSynthesis' in window)){transcript.scrollIntoView({behavior:'smooth'});return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(listenText);utterance.lang='nl-NL';utterance.rate=.88;speechSynthesis.speak(utterance)});
+  $$('.question').forEach(q=>$$('.answer',q).forEach(button=>button.addEventListener('click',()=>{if(q.dataset.answered)return;q.dataset.answered='true';button.classList.add('selected');const correct=button.dataset.value===q.dataset.correct;button.classList.add(correct?'correct':'wrong');const feedback=$('.feedback',q);feedback.textContent=correct?'Goed gehoord! Dat klopt.':'Nog niet. Kijk de uitleg bij deze etappe nog eens na.';if(!correct)$(`[data-value="${q.dataset.correct}"]`,q).classList.add('correct');updateScore()})));
+  function updateScore(){const qs=$$('.question'),answered=qs.filter(q=>q.dataset.answered),correct=answered.filter(q=>$('.answer.selected',q)?.dataset.value===q.dataset.correct).length;$('#quizScore').textContent=answered.length===0?'0 von 6 beantwortet':`${correct} richtig · ${answered.length} von 6 beantwortet`}
+  $('#clearQuiz').addEventListener('click',()=>{$$('.question').forEach(q=>{delete q.dataset.answered;$('.feedback',q).textContent='';$$('.answer',q).forEach(b=>b.classList.remove('selected','correct','wrong'))});updateScore()});
+  $$('.answers[data-inline] .answer').forEach(b=>b.addEventListener('click',()=>{const group=b.parentElement;$$('.answer',group).forEach(x=>x.classList.remove('selected','correct','wrong'));b.classList.add('selected',b.dataset.ok==='true'?'correct':'wrong');$('.feedback',group.parentElement).textContent=b.dataset.ok==='true'?'Precies: zouden + infinitief.':'Bij een hypothetische voorwaarde past hier zouden + infinitief.'}));
+  const cards=[['Grammatik','had/was + …?','Partizip: Ik had gegeten · Ik was aangekomen.'],['Wortschatz','goesting = ?','zin · Lust oder Laune'],['Lesen','Was ist eine Kernaussage?','Der wichtigste Gedanke, der den ganzen Text trägt.'],['Gedicht','Wie beginnst du erfahrungsorientiert?','Mit deiner ersten Wirkung und konkreten Sinneseindrücken.'],['Conditionalis','zou / zouden + …?','Infinitiv: Ik zou gaan · Wij zouden blijven.'],['Hören','Erster Durchgang: worauf achten?','Thema und Situation erfassen.']];let cardIndex=0,flipped=false;
+  function showCard(){const c=cards[cardIndex];$('#flashKind').textContent=c[0];$('#flashFront').textContent=c[1];$('#flashBack').textContent=c[2];$('#flashFront').hidden=flipped;$('#flashBack').hidden=!flipped;$('#flashcard').setAttribute('aria-label',flipped?'Antwort: '+c[2]:'Frage: '+c[1]+'. Karte umdrehen')}
+  function flip(){flipped=!flipped;showCard()}$('#flashcard').addEventListener('click',flip);$('#flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});$('#nextCard').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;flipped=false;showCard()});$('#prevCard').addEventListener('click',()=>{cardIndex=(cardIndex+cards.length-1)%cards.length;flipped=false;showCard()});$('#markDone').addEventListener('click',()=>{checks[5].checked=true;updateProgress();$('#conditionalis').scrollIntoView({behavior:'smooth'})});showCard();
+})();
+</script>
+</body>
+</html>
+
