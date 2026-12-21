@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183b38">
-<title>Wetterfest durch Niederländisch · Lernroute PNW</title>
+<title>Niederländisch Lernzettel · Pacific Northwest</title>
 <style>
   :root{--ink:#183b38;--deep:#102b2b;--moss:#54745c;--fern:#83a17d;--mist:#e8eee8;--paper:#fbf8ef;--sand:#e7d8b8;--rust:#bb6944;--gold:#e8bb64;--muted:#60716c;--white:#fffdf7;--line:#cbd6cc;--shadow:0 16px 42px #102b2b17;--radius:22px}
   *{box-sizing:border-box}
@@ -37,30 +37,68 @@
   @media(max-width:800px){.hero-grid,.dashboard,.content-grid,.two-col-table{grid-template-columns:1fr}.landscape{max-width:440px;justify-self:center;grid-row:1}.hero-grid{gap:4px}.hero-copy{grid-row:2}.goal-grid{grid-template-columns:1fr}.weather-panel{min-height:160px}.section-top{align-items:flex-start}.topbar{padding-inline:16px}.brand-name{display:none}}
   @media(max-width:480px){.hero{padding-top:38px}.landscape{max-height:180px}.section-card{padding:20px 16px}.panel{padding:18px}.listenbox{grid-template-columns:1fr}.starter-grid{grid-template-columns:1fr}.top-actions .quiet-btn{padding:8px 11px;font-size:.86rem}th,td{padding:8px 6px;font-size:.85rem}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+  /* Navigation und einzelne Lernansichten */
+  [hidden]{display:none!important}
+  .brand{text-decoration:none;color:var(--ink)}
+  .workspace{max-width:1450px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start;padding:24px clamp(18px,3vw,48px) 48px}
+  .chapter-nav{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto;padding:16px 10px 16px 0}
+  .chapter-nav>.mini-label{padding:0 12px}
+  #chapterLinks{display:grid;gap:4px}
+  .nav-group{margin:14px 12px 4px;color:var(--muted);font-size:.72rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase}
+  .chapter-link{display:flex;align-items:center;gap:10px;padding:10px 11px;text-decoration:none;border:1px solid transparent;border-radius:12px;font-weight:680;line-height:1.3}
+  .chapter-link:hover{background:#e8eee8}.chapter-link[aria-current="page"]{background:var(--ink);color:var(--white)}
+  .nav-index{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:#dfe9df;color:var(--ink);font-size:.77rem;font-weight:850}
+  .chapter-link[data-done="true"] .nav-index{background:#b6d5aa}
+  .page-area{min-width:0}.page-view{margin:0;scroll-margin-top:80px}.section-card{margin:0;min-height:320px}
+  .mobile-nav{display:none}.mobile-nav select{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:11px;padding:10px;width:100%}
+  .hero{border-radius:var(--radius);padding:clamp(22px,3.8vw,48px);margin-bottom:26px}
+  .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(120px,.7fr);gap:12px}
+  .hero h1{font-size:clamp(2rem,4vw,3.6rem);margin:8px 0 12px}.hero p{font-size:1rem;margin:0 0 14px}
+  .hero .quiet-btn{color:#f8f3e5;border-color:#aec6b7}.landscape{max-width:330px}
+  .overview-heading{margin:0 0 14px}.overview-heading h2{margin:0;font:clamp(1.6rem,3vw,2.25rem) Georgia,serif}
+  .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .topic-card{display:flex;flex-direction:column;gap:7px;min-height:150px;padding:17px;border:1px solid #d5dfd5;border-radius:17px;background:var(--white);text-decoration:none;box-shadow:0 5px 16px #102b2b0b;transition:transform .18s,border-color .18s}
+  .topic-card:hover{transform:translateY(-2px);border-color:var(--moss)}.topic-card strong{font:1.2rem Georgia,serif}.topic-card p{margin:0;color:var(--muted);font-size:.9rem}.topic-card .card-num{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--rust)}.topic-card[data-done="true"] .card-num{color:var(--moss)}
+  .overview-progress{margin-top:22px}.overview-progress details{margin-top:10px}.overview-progress summary{cursor:pointer;font-weight:700}
+  .page-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+  .page-actions a{text-decoration:none}.page-actions button[aria-pressed="true"]{background:#d7e8d5}
+  .table-wrap{overflow-x:auto;border:1px solid #dce4dc;border-radius:14px;margin-top:12px}.table-wrap table{min-width:480px}
+  .vocab-heading{margin-top:24px}.vocab-heading h3{margin:0;font:1.4rem Georgia,serif}.vocab-heading p{margin:4px 0}
+  .vocab-filter[aria-pressed="true"]{background:var(--ink);color:var(--white)}.vocab-practice{margin-top:20px}.vocab-practice #wordPrompt{font-weight:750}.vocab-practice #nextWord{margin-top:8px}
+  .footer{grid-column:1/-1;margin:0;padding:12px}.primary-btn,.soft-btn,.quiet-btn{display:inline-block;text-decoration:none}
+  @media(max-width:900px){.workspace{display:block;padding:16px}.chapter-nav{display:none}.mobile-nav{display:flex;align-items:center;gap:12px;margin-bottom:16px}.mobile-nav label{white-space:nowrap;font-weight:750;font-size:.88rem}.mobile-nav select{min-width:0}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr .65fr}.hero-copy,.landscape{grid-row:auto}}
+  html{scroll-behavior:auto}
+  @media(max-width:900px){.mobile-nav{position:sticky;top:60px;z-index:8;background:var(--paper);padding:8px 0}}
+  @media(max-width:600px){#vocabTable{min-width:0}#vocabTable thead{display:none}#vocabTable tbody,#vocabTable tr,#vocabTable td{display:block}#vocabTable tr{display:grid;grid-template-columns:1fr 1fr;padding:9px 10px;border-bottom:1px solid var(--line)}#vocabTable td{border:0;padding:3px 4px}#vocabTable td:last-child{grid-column:1/-1;color:var(--muted)}}
+  @media(max-width:520px){.workspace{padding:12px}.topbar{padding:9px 12px}.brand-name{display:inline;font-size:.75rem}.top-actions .primary-btn{font-size:.8rem;padding:8px 10px}.hero-grid{grid-template-columns:1fr}.landscape{max-height:125px;justify-self:center;grid-row:auto}.topic-grid{gap:8px}.topic-card{padding:12px;min-height:130px}.topic-card strong{font-size:1.03rem}.mobile-nav{display:grid;gap:4px}.page-actions{align-items:stretch}.section-card{padding:18px 14px}}
 </style>
 </head>
 <body>
-<nav class="topbar" aria-label="Hauptnavigation">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">FIELD GUIDE · NEDERLANDS</span></div>
-  <div class="top-actions"><button class="quiet-btn" id="weatherToggle" type="button" aria-pressed="false">☁ Nebel lichten</button><a class="primary-btn" href="#quiz" style="text-decoration:none">Zum Kurzcheck ↓</a></div>
-</nav>
-<header class="hero" id="hero">
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow">Lernroute 01 · Pacific Northwest</div>
-      <h1>Wetterfest durch Niederländisch</h1>
-      <p>Sechs Lernziele, eine Route: von den Zeiten bis zum Gedicht. Geh in deinem Tempo durch die Landschaft und hake ab, was schon sitzt.</p>
-      <div class="hero-tags"><span class="tag">🌲 Cascade Range</span><span class="tag">🌧 Salish Sea</span><span class="tag">🪶 Eigenes Tempo</span></div>
-    </div>
+<header class="topbar">
+  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">FIELD GUIDE · NEDERLANDS</span></a>
+  <div class="top-actions"><a class="primary-btn" href="#quiz">Kurzcheck öffnen</a></div>
+</header>
+<main class="workspace">
+  <nav class="chapter-nav" aria-label="Themen"><span class="mini-label">Lernzettel</span><div id="chapterLinks"></div></nav>
+  <div class="mobile-nav"><label for="chapterSelect">Thema wechseln</label><select id="chapterSelect"></select></div>
+  <div class="page-area">
+  <section class="page-view" id="overview">
+    <header class="hero" id="hero">
+      <div class="hero-grid"><div class="hero-copy"><div class="eyebrow">Pacific Northwest · Lernzettel</div>
+      <h1>Wetterfest durch Niederländisch</h1><p>Wähle ein Thema und arbeite dich in deinem Tempo durch Erklärungen und Übungen.</p>
+      <button class="quiet-btn weather-toggle" id="weatherToggle" type="button" aria-pressed="false">☾ Abendstimmung</button></div>
     <svg class="landscape" viewBox="0 0 520 300" role="img" aria-label="Illustration von Tannen, Bergen und einer regnerischen Küste">
       <circle cx="390" cy="60" r="34" fill="#e8bb64" opacity=".9"/><path d="M0 184 96 76l85 108 81-133 104 133 72-87 82 87v116H0Z" fill="#8ea994"/><path d="m142 134 39 50h-80Zm78-21 42-61 43 61-26-12-17 22-18-22-20 12Zm134 31 12-15 12 15-12-7Z" fill="#f2eee0"/><path d="M0 211q82-27 158 0t154 0 208 0v89H0Z" fill="#477b78"/><path d="M0 240q80-22 158 0t154 0 208 0" fill="none" stroke="#b2d1bd" stroke-width="4" opacity=".8"/><g fill="#173b38"><path d="m35 245 26-61 26 61H72l18 37H32l18-37Z"/><path d="m103 254 22-51 22 51h-13l15 30h-46l14-30Z"/><path d="m419 247 26-62 26 62h-16l18 39h-55l17-39Z"/><path d="m469 261 19-44 20 44h-12l13 27h-41l13-27Z"/></g><g stroke="#e9f0e8" stroke-width="3" opacity=".75"><path d="m328 18-9 24m-15-9-9 24m57-37-9 24m21 2-9 24m-12-7-8 22"/></g><path d="M0 286q120-12 250 0t270 0v14H0Z" fill="#183b38"/></svg>
-  </div>
-</header>
-<main>
-  <section class="dashboard" aria-label="Lernfortschritt">
-    <div class="panel">
-      <div class="panel-head"><div><span class="mini-label">Deine Route</span><h2 id="progressText">0 von 6 Zielen abgehakt</h2></div><button class="quiet-btn" id="resetProgress" type="button" title="Fortschritt zurücksetzen">Zurücksetzen</button></div>
+
+      </div>
+    </header>
+    <div class="overview-heading"><span class="section-kicker">Deine Themen</span><h2>Was möchtest du lernen?</h2></div>
+    <div class="topic-grid" id="topicCards"></div>
+    <section class="panel overview-progress" aria-label="Lernfortschritt">
+      <div class="panel-head"><div><span class="mini-label">Lernfortschritt</span><h2 id="progressText">0 von 6 Zielen abgehakt</h2></div><button class="quiet-btn" id="resetProgress" type="button">Zurücksetzen</button></div>
       <div class="progress-track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-bar" id="progressBar"></div></div>
+      <details><summary>Lernziele ansehen und abhaken</summary>
       <div class="goal-grid">
         <label class="goal"><input type="checkbox" data-goal="0"><span>Ich kann die Zeiten passend verwenden, besonders das <em>plusquamperfectum</em>.</span></label>
         <label class="goal"><input type="checkbox" data-goal="1"><span>Ich kann Informationen aus einem Hör- oder Sehfragment entnehmen.</span></label>
@@ -68,13 +106,10 @@
         <label class="goal"><input type="checkbox" data-goal="3"><span>Ich finde die wichtigsten Informationen in einem Sachtext.</span></label>
         <label class="goal"><input type="checkbox" data-goal="4"><span>Ich kann ein Gedicht erfahrungsorientiert untersuchen.</span></label>
         <label class="goal"><input type="checkbox" data-goal="5"><span>Ich kann den <em>conditionalis</em> passend verwenden.</span></label>
-      </div>
-    </div>
-    <aside class="panel weather-panel"><div><div class="weather-icon" aria-hidden="true">🌦️</div><strong>Dein Lernwetter</strong><p id="weatherText">Leichter Küstenregen: perfekt für eine Etappe nach der anderen.</p></div><button class="soft-btn" type="button" id="startRoute">Route starten ↓</button></aside>
+      </div></details>
+    </section>
   </section>
-  <nav class="route" aria-label="Lernziele"><a href="#zeiten">01 · Zeiten</a><a href="#luisteren">02 · Hören & Sehen</a><a href="#vlaams">03 · Vlaams</a><a href="#tekst">04 · Sachtext</a><a href="#gedicht">05 · Gedicht</a><a href="#conditionalis">06 · Conditionalis</a><a href="#quiz">✦ Kurzcheck</a></nav>
-
-  <section class="section-card" id="zeiten">
+  <section class="section-card page-view" id="zeiten">
     <div class="section-top"><div class="section-title"><span class="section-num">01</span><div><span class="section-kicker">Wetterlagen der Grammatik</span><h2>Die Zeiten – und was vorher geschah</h2></div></div><span class="chip">Fokus: plusquamperfectum</span></div>
     <p class="lead">Denk an eine Wanderung: Wo stehst du gerade auf der Zeitlinie? Ist etwas schon vorher passiert? Genau dafür ist das <em>plusquamperfectum</em> da.</p>
     <div class="content-grid">
@@ -96,7 +131,7 @@
     </div>
   </section>
 
-  <section class="section-card" id="luisteren">
+  <section class="section-card page-view" id="luisteren">
     <div class="section-top"><div class="section-title"><span class="section-num">02</span><div><span class="section-kicker">Aufmerksam wie am Tidepool</span><h2>Hören oder Sehen: Informationen herausfiltern</h2></div></div></div>
     <div class="content-grid">
       <div class="steps">
@@ -113,34 +148,47 @@
     </div>
   </section>
 
-  <section class="section-card" id="vlaams">
-    <div class="section-top"><div class="section-title"><span class="section-num">03</span><div><span class="section-kicker">Wortschatz aus zwei Regionen</span><h2>Vlaams und Nederlands: gleiche Sprache, andere Wörter</h2></div></div></div>
-    <p class="lead">Kurz erklärt: In Flandern und den Niederlanden spricht man Niederländisch. „Vlaams“ ist ein Sammelbegriff für belgische Varianten des Niederländischen. Die Sprache ist dieselbe; auffällig sind vor allem Akzent und Wortschatz. Es gibt außerdem regionale und umgangssprachliche Formen.</p>
+  <section class="section-card page-view" id="vlaams">
+    <div class="section-top"><div class="section-title"><span class="section-num">03</span><div><span class="section-kicker">Wortschatz</span><h2>Vlaams und Nederlands</h2></div></div></div>
+    <p class="lead">In Flandern und den Niederlanden spricht man Niederländisch. Wortwahl, Aussprache und Umgangssprache können sich regional unterscheiden.</p>
     <div class="content-grid">
-      <div class="note warm"><span class="mini-label">Was ist gleich, was anders?</span><h3>Eine Sprache mit mehreren Varianten</h3><p>Die gemeinsame Standardsprache ist sehr ähnlich. Viele Wörter und die Rechtschreibung sind gleich. Im Alltag hörst du aber oft eine andere Aussprache und andere Wörter. Auch innerhalb Flanderns und innerhalb der Niederlande gibt es regionale Unterschiede.</p><p><strong>Wichtig:</strong> Ein Wort kann in Belgien ganz normal sein, aber in einem formellen Schultext weniger passend. Manche Wörter sind belgische Standardsprache; andere sind vor allem gesprochen oder regional.</p></div>
-      <div class="note"><span class="mini-label">Drei auffällige Unterschiede</span><h3>Wortwahl · Aussprache · Umgangssprache</h3><p><strong>Wortwahl:</strong> <em>microgolfoven</em> in Belgien, <em>magnetron</em> in den Niederlanden.</p><p><strong>Aussprache:</strong> Man erkennt oft einen belgischen oder niederländischen Akzent; es gibt aber keinen einzigen „flämischen“ Klang.</p><p><strong>Gesprochene Formen:</strong> In Teilen Flanderns hört man informell <em>ge/gij</em> („du“): <em>Ge zijt moe.</em> Die sichere Standardform ist <em>Je bent moe.</em></p></div>
+      <div class="note warm"><h3>Was bedeutet Vlaams?</h3><p>Der Ausdruck bezeichnet häufig belgische Varianten des Niederländischen. Die Standardsprache ist weitgehend gemeinsam. Manche Wörter sind in Belgien Standard, andere gehören vor allem zur gesprochenen Sprache.</p></div>
+      <div class="note"><h3>Ein Beispiel im Satz</h3><p lang="nl"><strong>Ik heb goesting in een wafel.</strong><br>Auch gebräuchlich ist <strong>Ik heb zin in een wafel.</strong></p><p class="muted">Beides bedeutet hier, dass ich Lust auf eine Waffel habe.</p></div>
     </div>
-    <div class="vocab-tools"><label class="sr-only" for="vocabSearch">Wortschatz durchsuchen</label><input id="vocabSearch" type="search" placeholder="Wort suchen, z. B. goesting …"><span class="subtle" id="vocabCount">12 Wortpaare</span></div>
-    <div class="two-col-table"><div><table id="vocabTable"><thead><tr><th>In Flandern oft</th><th>In den Niederlanden oft</th><th>Bedeutung und Hinweis</th></tr></thead><tbody>
-      <tr data-words="goesting zin trek lust"><td><strong>goesting</strong></td><td>zin / trek</td><td>Lust, Appetit; oft gesprochen, nicht von allen als Standardsprache akzeptiert.</td></tr>
-      <tr data-words="plezant leuk plezierig"><td><strong>plezant</strong></td><td>leuk</td><td>schön, nett, unterhaltsam; besonders umgangssprachlich bekannt.</td></tr>
-      <tr data-words="seffens straks zo meteen"><td><strong>seffens</strong></td><td>straks / zo meteen</td><td>gleich oder in Kürze; eher gesprochen.</td></tr>
-      <tr data-words="frigo koelkast ijskast"><td><strong>frigo</strong></td><td>koelkast / ijskast</td><td>Kühlschrank; in Belgien oft gesprochen, aber laut Taaladvies kein Standardwort.</td></tr>
-      <tr data-words="microgolfoven microgolf magnetron"><td><strong>microgolfoven / microgolf</strong></td><td>magnetron</td><td>Mikrowelle; <em>microgolfoven</em> ist Standard in Belgien.</td></tr>
-      <tr data-words="confituur jam"><td><strong>confituur</strong></td><td>jam</td><td>Fruchtaufstrich; gebräuchliches belgisches Standardwort.</td></tr>
-      <tr data-words="gsm mobiel mobieltje mobiele telefoon"><td><strong>gsm</strong></td><td>mobiel / mobieltje</td><td>Handy; in Belgien sehr gebräuchlich.</td></tr>
-      <tr data-words="appelsien sinaasappel"><td><strong>appelsien</strong></td><td>sinaasappel</td><td>Orange; in Belgien oft gesprochen, die Akzeptanz ist unterschiedlich.</td></tr>
-      <tr data-words="kot studentenkamer"><td><strong>kot</strong></td><td>studentenkamer</td><td>Studentenzimmer bzw. studentische Unterkunft.</td></tr>
-      <tr data-words="voormiddag ochtend morgen"><td><strong>voormiddag</strong></td><td>ochtend</td><td>Vormittag; Zeitraum vor Mittag.</td></tr>
-      <tr data-words="ajuin ui"><td><strong>ajuin</strong></td><td>ui</td><td>Zwiebel; regional/umgangssprachlich gebräuchlich.</td></tr>
-      <tr data-words="tas kopje tas handtas"><td><strong>tas</strong> (Tasse)</td><td>kopje</td><td>Achtung: In Flandern oft „Tasse“, in den Niederlanden meist „Tasche“.</td></tr>
-    </tbody></table></div><div>
-      <div class="note"><span class="mini-label">So klingt es im Kontext</span><h3>Vergleiche die ganzen Sätze</h3><p><em>Ik heb goesting in een warme wafel.</em><br><span class="muted">Belgisch-Niederländisch: Ich habe Lust auf eine warme Waffel.</span><br><em>Ik heb zin in een warme wafel.</em><br><span class="muted">In den Niederlanden ebenfalls: Ich habe Lust auf eine warme Waffel.</span></p><p><em>De microgolfoven staat in de keuken.</em><br><span class="muted">In Belgien: Die Mikrowelle steht in der Küche.</span><br><em>De magnetron staat in de keuken.</em><br><span class="muted">In den Niederlanden: Die Mikrowelle steht in der Küche.</span></p></div>
-      <div class="note warm" style="margin-top:14px"><h3>Merksatz für die Schule</h3><p>Verstehe regionale Wörter aus dem Zusammenhang. Beim eigenen Schreiben kannst du dich an den Wörtern aus deinem Unterricht orientieren; mit <em>zin</em>, <em>koelkast</em> und <em>magnetron</em> wirst du überall verstanden.</p><div class="source-note">Weiterlesen: <a href="https://www.taalunie.org/kennisbank/veelgestelde-vragen" target="_blank" rel="noreferrer">Taalunie: Sind Niederländisch und Vlaams dieselbe Sprache?</a> · <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/woordgebruik/standaardtaal/standaardtaal-verschillen-tussen-belgie-en-nederland" target="_blank" rel="noreferrer">Taaladvies Vlaanderen: Unterschiede zwischen Belgien und den Niederlanden</a> · <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/microgolfoven-magnetron" target="_blank" rel="noreferrer">microgolfoven / magnetron</a> · <a href="https://taaladvies.net/frigo-of-ijskast-of-koelkast/" target="_blank" rel="noreferrer">frigo / koelkast</a></div></div>
-    </div></div>
+    <div class="vocab-heading"><h3>Wortpaare lernen</h3><p class="muted">Die ersten 16 Paare stammen aus deinem Foto. Die Hinweise helfen dir bei Wörtern mit mehreren Bedeutungen.</p></div>
+    <div class="vocab-tools"><label class="sr-only" for="vocabSearch">Wortschatz durchsuchen</label><input id="vocabSearch" type="search" placeholder="Wort suchen, z. B. goesting"><button class="soft-btn vocab-filter" data-filter="all" aria-pressed="true" type="button">Alle</button><button class="soft-btn vocab-filter" data-filter="sheet" aria-pressed="false" type="button">Aus dem Foto</button><span class="subtle" id="vocabCount">25 Wortpaare</span></div>
+    <div class="table-wrap"><table id="vocabTable"><thead><tr><th>Vlaams / Belgien</th><th>Nederland / allgemein</th><th>Bedeutung und Kontext</th></tr></thead><tbody>
+      <tr data-source="sheet" data-words="Hier se, daar se! Hoi! / Kijk eens aan! Informelle Begrüßung, oft mit Überraschung oder Freude."><td><strong lang="nl">Hier se, daar se!</strong></td><td lang="nl">Hoi! / Kijk eens aan!</td><td>Begroeting met verbazing of blijdschap. Informeel.</td></tr>
+      <tr data-source="sheet" data-words="met de kaart betalen pinnen Mit Karte bezahlen. Pinnen kann auch Geld abheben bedeuten."><td><strong lang="nl">met de kaart betalen</strong></td><td lang="nl">pinnen</td><td>Met een betaalkaart betalen. In Nederland kan pinnen ook geld opnemen betekenen.</td></tr>
+      <tr data-source="sheet" data-words="ticketje kassabon Kassenbon aus dem Geschäft. Ticket kann auch Eintrittskarte bedeuten."><td><strong lang="nl">ticketje</strong></td><td lang="nl">kassabon</td><td>De bon uit de winkel. Een ticket kan ook een toegangsbewijs zijn.</td></tr>
+      <tr data-source="sheet" data-words="kot studentenkamer Studentenzimmer oder Unterkunft für Studierende."><td><strong lang="nl">kot</strong></td><td lang="nl">studentenkamer</td><td>Een kamer of verblijf voor een student.</td></tr>
+      <tr data-source="sheet" data-words="kleedje jurkje Kleid. Kleedje kann je nach Zusammenhang auch etwas anderes bedeuten."><td><strong lang="nl">kleedje</strong></td><td lang="nl">jurkje</td><td>Een jurk. Kleedje kan in een andere context ook iets anders betekenen.</td></tr>
+      <tr data-source="sheet" data-words="klappen praten Reden oder plaudern in regionaler Umgangssprache. Klappen kann auch Händeklatschen bedeuten."><td><strong lang="nl">klappen</strong></td><td lang="nl">praten</td><td>Praten of babbelen in regionale spreektaal. Klappen kan ook handen tegen elkaar slaan betekenen.</td></tr>
+      <tr data-source="sheet" data-words="sjotten voetballen Fußball spielen oder gegen den Ball treten, je nach Zusammenhang."><td><strong lang="nl">sjotten</strong></td><td lang="nl">voetballen</td><td>Voetballen of tegen de bal schoppen, afhankelijk van de context.</td></tr>
+      <tr data-source="sheet" data-words="mannekes jongens / kinderen Umgangssprachlich für Jungs oder Kinder."><td><strong lang="nl">mannekes</strong></td><td lang="nl">jongens / kinderen</td><td>Informeel voor jongens, kinderen of kleine mannetjes.</td></tr>
+      <tr data-source="sheet" data-words="goesting hebben in zin hebben in Lust haben auf. Häufig in Belgien, besonders gesprochen."><td><strong lang="nl">goesting hebben in</strong></td><td lang="nl">zin hebben in</td><td>Lust haben auf. Häufig in Belgien, besonders gesprochen.</td></tr>
+      <tr data-source="sheet" data-words="ajuin ui Zwiebel. Regional und umgangssprachlich gebräuchlich."><td><strong lang="nl">ajuin</strong></td><td lang="nl">ui</td><td>Zwiebel. Regional und umgangssprachlich gebräuchlich.</td></tr>
+      <tr data-source="sheet" data-words="croque-monsieur tosti Geröstetes Sandwich, meist mit Schinken und Käse. Tosti kann auch andere Füllungen haben."><td><strong lang="nl">croque-monsieur</strong></td><td lang="nl">tosti</td><td>Geröstetes Sandwich, meist mit Schinken und Käse. Tosti kann auch andere Füllungen haben.</td></tr>
+      <tr data-source="sheet" data-words="Ik mag dat niet. Ik lust dat niet. Bei Essen kann das heißen, dass man etwas nicht mag. Sonst kann mag niet auch ein Verbot ausdrücken."><td><strong lang="nl">Ik mag dat niet.</strong></td><td lang="nl">Ik lust dat niet.</td><td>Bei Essen kann das heißen, dass man etwas nicht mag. Sonst kann mag niet auch ein Verbot ausdrücken.</td></tr>
+      <tr data-source="sheet" data-words="strontzat stomdronken Sehr betrunken. Beide Ausdrücke sind deutlich umgangssprachlich."><td><strong lang="nl">strontzat</strong></td><td lang="nl">stomdronken</td><td>Sehr betrunken. Beide Ausdrücke sind deutlich umgangssprachlich.</td></tr>
+      <tr data-source="sheet" data-words="gazet krant Zeitung. Gazet ist in Belgien verbreitet."><td><strong lang="nl">gazet</strong></td><td lang="nl">krant</td><td>Zeitung. Gazet ist in Belgien verbreitet.</td></tr>
+      <tr data-source="sheet" data-words="bomma / bompa oma / opa Oma und Opa. Familiäre Anrede, regional verschieden."><td><strong lang="nl">bomma / bompa</strong></td><td lang="nl">oma / opa</td><td>Oma und Opa. Familiäre Anrede, regional verschieden.</td></tr>
+      <tr data-source="sheet" data-words="Salut! Doei! Tschüss. Salut kann auch als Begrüßung verwendet werden."><td><strong lang="nl">Salut!</strong></td><td lang="nl">Doei!</td><td>Tschüss. Salut kann auch als Begrüßung verwendet werden.</td></tr>
+      <tr data-source="extra" data-words="plezant leuk Nett, schön oder unterhaltsam. Häufig in der belgischen Umgangssprache."><td><strong lang="nl">plezant</strong></td><td lang="nl">leuk</td><td>Nett, schön oder unterhaltsam. Häufig in der belgischen Umgangssprache.</td></tr>
+      <tr data-source="extra" data-words="seffens straks / zo meteen Gleich oder später. Die genaue Zeit ergibt sich aus dem Zusammenhang."><td><strong lang="nl">seffens</strong></td><td lang="nl">straks / zo meteen</td><td>Gleich oder später. Die genaue Zeit ergibt sich aus dem Zusammenhang.</td></tr>
+      <tr data-source="extra" data-words="frigo koelkast / ijskast Kühlschrank. In Belgien oft gesprochen, laut Taaladvies kein Standardwort."><td><strong lang="nl">frigo</strong></td><td lang="nl">koelkast / ijskast</td><td>Kühlschrank. In Belgien oft gesprochen, laut Taaladvies kein Standardwort.</td></tr>
+      <tr data-source="extra" data-words="microgolfoven magnetron Mikrowelle. Microgolfoven ist in Belgien Standard."><td><strong lang="nl">microgolfoven</strong></td><td lang="nl">magnetron</td><td>Mikrowelle. Microgolfoven ist in Belgien Standard.</td></tr>
+      <tr data-source="extra" data-words="confituur jam Fruchtaufstrich. Confituur ist in Belgien Standard."><td><strong lang="nl">confituur</strong></td><td lang="nl">jam</td><td>Fruchtaufstrich. Confituur ist in Belgien Standard.</td></tr>
+      <tr data-source="extra" data-words="gsm mobiel / mobieltje Handy. Gsm ist in Belgien sehr gebräuchlich."><td><strong lang="nl">gsm</strong></td><td lang="nl">mobiel / mobieltje</td><td>Handy. Gsm ist in Belgien sehr gebräuchlich.</td></tr>
+      <tr data-source="extra" data-words="appelsien sinaasappel Orange. In Belgien oft gesprochen, die Akzeptanz als Standardwort variiert."><td><strong lang="nl">appelsien</strong></td><td lang="nl">sinaasappel</td><td>Orange. In Belgien oft gesprochen, die Akzeptanz als Standardwort variiert.</td></tr>
+      <tr data-source="extra" data-words="voormiddag ochtend Vormittag, die Zeit vor Mittag."><td><strong lang="nl">voormiddag</strong></td><td lang="nl">ochtend</td><td>Vormittag, die Zeit vor Mittag.</td></tr>
+      <tr data-source="extra" data-words="tas kopje Eine Tasse im belgischen Sprachgebrauch. In den Niederlanden bedeutet tas meist Tasche."><td><strong lang="nl">tas</strong></td><td lang="nl">kopje</td><td>Eine Tasse im belgischen Sprachgebrauch. In den Niederlanden bedeutet tas meist Tasche.</td></tr>
+    </tbody></table></div>
+    <div class="note warm vocab-practice"><span class="mini-label">Übung</span><h3>Welches Wort passt?</h3><p id="wordPrompt" lang="nl"></p><div class="answers" id="wordOptions"></div><p class="feedback" id="wordFeedback" aria-live="polite"></p><button class="soft-btn" id="nextWord" type="button">Nächstes Wort →</button></div>
+    <div class="source-note">Weitere Hinweise bei <a href="https://www.taalunie.org/kennisbank/veelgestelde-vragen" target="_blank" rel="noreferrer">Taalunie</a>, <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/woordgebruik/standaardtaal/standaardtaal-verschillen-tussen-belgie-en-nederland" target="_blank" rel="noreferrer">Taaladvies Vlaanderen</a> und <a href="https://www.vlaanderen.be/team-taaladvies/taaladviezen/ticket-kasticket-kassabon" target="_blank" rel="noreferrer">ticket / kassabon</a>.</div>
   </section>
 
-  <section class="section-card" id="tekst">
+  <section class="section-card page-view" id="tekst">
     <div class="section-top"><div class="section-title"><span class="section-num">04</span><div><span class="section-kicker">Sachtext lesen</span><h2>Hauptinformation erkennen, Details sortieren</h2></div></div></div>
     <div class="content-grid">
       <div class="note warm"><span class="mini-label">Mini-Sachtext · Nederlands</span><p lang="nl"><strong>Het gematigde regenwoud van de Pacific Northwest</strong><br>Langs de kust van Washington en British Columbia valt veel regen. Daardoor groeien er hoge douglassparren, ceders en varens. De bodem houdt water vast en veel kleine dieren vinden er beschutting. Bezoekers blijven op de paden om kwetsbare planten en natte bosgrond te beschermen.</p></div>
@@ -153,7 +201,7 @@
     </div>
   </section>
 
-  <section class="section-card" id="gedicht">
+  <section class="section-card page-view" id="gedicht">
     <div class="section-top"><div class="section-title"><span class="section-num">05</span><div><span class="section-kicker">Erst erleben, dann deuten</span><h2>Ein Gedicht erfahrungsorientiert analysieren</h2></div></div></div>
     <div class="content-grid">
       <div><p class="poem" lang="nl">De mist hangt laag tussen de sparren,
@@ -201,7 +249,7 @@ ik loop langzamer dan de regen.</p><p class="poem-note">Eigenes Übungsgedicht f
     </div>
   </section>
 
-  <section class="section-card" id="conditionalis">
+  <section class="section-card page-view" id="conditionalis">
     <div class="section-top"><div class="section-title"><span class="section-num">06</span><div><span class="section-kicker">Möglichkeiten statt Tatsachen</span><h2>Der conditionalis: zou / zouden + Infinitiv</h2></div></div></div>
     <div class="content-grid">
       <div><div class="note"><span class="mini-label">Bauplan</span><h3><span class="formula">zou / zouden + Infinitiv</span></h3><p><strong>Ik zou de kust bezoeken.</strong><br><span class="muted">Ich würde die Küste besuchen.</span></p><p><strong>Wij zouden langer blijven.</strong><br><span class="muted">Wir würden länger bleiben.</span></p></div><div class="note warm" style="margin-top:14px"><h3>Wunsch oder Bedingung</h3><p><em>Als ik meer tijd had, zou ik naar de waterval wandelen.</em><br><span class="muted">Wenn ich mehr Zeit hätte, würde ich zum Wasserfall wandern.</span></p><p>Nach <em>als</em> steht hier die Bedingung; im Hauptsatz kommt die <em>zou</em>-Form.</p></div></div>
@@ -213,7 +261,7 @@ ik loop langzamer dan de regen.</p><p class="poem-note">Eigenes Übungsgedicht f
     </div>
   </section>
 
-  <section class="section-card" id="quiz">
+  <section class="section-card page-view" id="quiz">
     <div class="section-top"><div class="section-title"><span class="section-num">✦</span><div><span class="section-kicker">Letzter Aussichtspunkt</span><h2>Kurzcheck: Was sitzt schon?</h2></div></div><button class="quiet-btn" id="clearQuiz" type="button">Neu starten</button></div>
     <p class="lead">Wähle pro Frage eine Antwort und lass dir direkt Rückmeldung geben.</p>
     <div class="quiz" id="quizBox">
@@ -227,24 +275,70 @@ ik loop langzamer dan de regen.</p><p class="poem-note">Eigenes Übungsgedicht f
     <div class="panel-head" style="margin-top:16px"><div class="score" id="quizScore" aria-live="polite">0 von 6 beantwortet</div><span class="subtle">Tipp: Ein Fehler ist nur ein Wegweiser zur passenden Etappe.</span></div>
   </section>
 
-  <section class="section-card" id="karten">
+  <section class="section-card page-view" id="karten">
     <div class="section-top"><div class="section-title"><span class="section-num">↻</span><div><span class="section-kicker">Unterwegs wiederholen</span><h2>Blitzkarten</h2></div></div></div>
-    <div class="content-grid" style="align-items:center"><div><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="mini-label" id="flashKind">Grammatik</span><span class="flash-main" id="flashFront">had/was + …?</span><span class="flash-sub" id="flashBack" hidden>Partizip: Ik had gegeten · Ik was aangekomen.</span><span class="subtle">Karte antippen oder Enter drücken</span></div><div class="flash-controls"><button class="soft-btn" id="prevCard" type="button">← Zurück</button><button class="soft-btn" id="nextCard" type="button">Weiter →</button></div></div><div class="note warm"><h3>Dein Wiederholungsritual</h3><p>Erst laut antworten, dann Karte wenden. Sammle schwierige Begriffe für eine zweite Runde. Die Karte springt jedes Mal zu einer neuen Frage.</p><button class="primary-btn" id="markDone" type="button">Etappe als gelernt markieren</button></div></div>
+    <div class="content-grid" style="align-items:center"><div><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Karte umdrehen"><span class="mini-label" id="flashKind">Grammatik</span><span class="flash-main" id="flashFront">had/was + …?</span><span class="flash-sub" id="flashBack" hidden>Partizip: Ik had gegeten · Ik was aangekomen.</span><span class="subtle">Karte antippen oder Enter drücken</span></div><div class="flash-controls"><button class="soft-btn" id="prevCard" type="button">← Zurück</button><button class="soft-btn" id="nextCard" type="button">Weiter →</button></div></div><div class="note warm"><h3>Dein Wiederholungsritual</h3><p>Erst laut antworten, dann Karte wenden. Sammle schwierige Begriffe für eine zweite Runde. Die Karte springt jedes Mal zu einer neuen Frage.</p><a class="primary-btn" href="#overview">Zur Übersicht</a></div></div>
   </section>
+  </div>
   <footer class="footer">Gebaut als Lernroute aus deinen sechs Lernzielen · Alle Übungen funktionieren direkt in dieser Datei.</footer>
 </main>
 <script>
 (()=>{
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const checks=$$('.goal input'), bar=$('#progressBar'), progressText=$('#progressText'), progress=$('.progress-track');
-  const saved=JSON.parse(localStorage.getItem('pnwStudyGoals')||'[]'); checks.forEach((c,i)=>c.checked=!!saved[i]);
-  function updateProgress(){const n=checks.filter(c=>c.checked).length;bar.style.width=(n/6*100)+'%';progressText.textContent=`${n} von 6 Zielen abgehakt`;progress.setAttribute('aria-valuenow',n);localStorage.setItem('pnwStudyGoals',JSON.stringify(checks.map(c=>c.checked)))}
+
+  const topics=[
+    {id:'overview',num:'⌂',title:'Übersicht',desc:'Alle Themen auf einen Blick'},
+    {id:'zeiten',num:'01',title:'Zeiten',desc:'Vergangenheit und Plusquamperfekt'},
+    {id:'luisteren',num:'02',title:'Hören & Sehen',desc:'Informationen aus einem Fragment finden'},
+    {id:'vlaams',num:'03',title:'Vlaams & Nederlands',desc:'Wortpaare aus dem Foto und Übungen'},
+    {id:'tekst',num:'04',title:'Sachtext',desc:'Kernaussagen und Details erkennen'},
+    {id:'gedicht',num:'05',title:'Gedicht',desc:'Satzanfänge und Deutungshilfen'},
+    {id:'conditionalis',num:'06',title:'Conditionalis',desc:'Zou und zouden richtig verwenden'},
+    {id:'quiz',num:'✦',title:'Kurzcheck',desc:'Sechs Fragen mit Rückmeldung'},
+    {id:'karten',num:'↻',title:'Blitzkarten',desc:'Begriffe durch Umdrehen wiederholen'}
+  ];
+  const chapterLinks=$('#chapterLinks'), topicCards=$('#topicCards'), chapterSelect=$('#chapterSelect');
+  chapterLinks.innerHTML=topics.map((t,i)=>(i===1?'<div class="nav-group">Themen</div>':i===7?'<div class="nav-group">Üben</div>':'')+'<a class="chapter-link" href="#'+t.id+'" data-topic="'+t.id+'"><span class="nav-index">'+t.num+'</span><span>'+t.title+'</span></a>').join('');
+  topicCards.innerHTML=topics.slice(1).map(t=>'<a class="topic-card" href="#'+t.id+'" data-topic="'+t.id+'"><span class="card-num">'+t.num+' · '+(t.id==='quiz'||t.id==='karten'?'Übung':'Thema')+'</span><strong>'+t.title+'</strong><p>'+t.desc+'</p></a>').join('');
+  chapterSelect.innerHTML=topics.map(t=>'<option value="'+t.id+'">'+t.num+' · '+t.title+'</option>').join('');
+  const views=topics.map(t=>$('#'+t.id));
+  function showView(id,moveFocus=false){
+    const t=topics.find(x=>x.id===id)||topics[0];
+    views.forEach(v=>v.hidden=v.id!==t.id);
+    document.body.dataset.view=t.id;chapterSelect.value=t.id;
+    $('.chapter-link').forEach(a=>{if(a.dataset.topic===t.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.title=t.title+' · Niederländisch Lernzettel';
+    if('speechSynthesis' in window)speechSynthesis.cancel();
+    window.scrollTo({top:0,behavior:'auto'});
+    if(moveFocus){const heading=views[topics.indexOf(t)].querySelector('h1,h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}
+  }
+  function navigate(id){if(!topics.some(t=>t.id===id))return;if(location.hash!=='#'+id)history.pushState(null,'','#'+id);showView(id,true)}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(topics.some(t=>t.id===id)){e.preventDefault();navigate(id)}});
+  chapterSelect.addEventListener('change',()=>navigate(chapterSelect.value));
+  const readHash=()=>showView(location.hash.slice(1));
+  window.addEventListener('popstate',readHash);window.addEventListener('hashchange',readHash);
+  topics.slice(1).forEach((t,i)=>{
+    const view=$('#'+t.id),actions=document.createElement('div');actions.className='page-actions';
+    const prev=topics[i],next=topics[i+2];
+    actions.innerHTML='<a class="quiet-btn" href="#'+prev.id+'">← '+prev.title+'</a>'+(i<6?'<button class="soft-btn complete-topic" data-goal-index="'+i+'" type="button" aria-pressed="false">Als gelernt markieren</button>':'')+(next?'<a class="soft-btn" href="#'+next.id+'">'+next.title+' →</a>':'<a class="soft-btn" href="#overview">Zur Übersicht</a>');
+    view.append(actions);
+  });
+  $('.complete-topic').forEach(b=>b.addEventListener('click',()=>{const c=checks[Number(b.dataset.goalIndex)];c.checked=!c.checked;updateProgress()}));
+
+  let saved=[];try{saved=JSON.parse(localStorage.getItem('pnwStudyGoals')||'[]')}catch{} checks.forEach((c,i)=>c.checked=!!saved[i]);
+  function updateProgress(){const n=checks.filter(c=>c.checked).length;bar.style.width=(n/6*100)+'%';progressText.textContent=`${n} von 6 Zielen abgehakt`;progress.setAttribute('aria-valuenow',n);try{localStorage.setItem('pnwStudyGoals',JSON.stringify(checks.map(c=>c.checked)))}catch{};topics.slice(1,7).forEach((t,i)=>{$('[data-topic="'+t.id+'"]').forEach(el=>el.dataset.done=String(checks[i].checked));const b=$('.complete-topic[data-goal-index="'+i+'"]');b.setAttribute('aria-pressed',String(checks[i].checked));b.textContent=checks[i].checked?'✓ Gelernt':'Als gelernt markieren'})}
   checks.forEach(c=>c.addEventListener('change',updateProgress));updateProgress();
   $('#resetProgress').addEventListener('click',()=>{checks.forEach(c=>c.checked=false);updateProgress()});
-  $('#startRoute').addEventListener('click',()=>$('#zeiten').scrollIntoView({behavior:'smooth'}));
   $$('.reveal').forEach(b=>b.addEventListener('click',()=>{const el=$('#'+b.dataset.target);el.hidden=!el.hidden;b.textContent=el.hidden?(b.dataset.closed||'Lösung ansehen'):'Lösung ausblenden'}));
-  $('#weatherToggle').addEventListener('click',e=>{const on=$('#hero').classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'☀ Sonne zurück':'☁ Nebel lichten';$('#weatherText').textContent=on?'Der Nebel ist weg: Die Bergkämme und dein nächster Lernschritt sind sichtbar.':'Leichter Küstenregen: perfekt für eine Etappe nach der anderen.'});
-  const search=$('#vocabSearch'), rows=$$('#vocabTable tbody tr');search.addEventListener('input',()=>{const term=search.value.toLocaleLowerCase('de');let n=0;rows.forEach(row=>{const show=(row.innerText+' '+row.dataset.words).toLocaleLowerCase('de').includes(term);row.hidden=!show;if(show)n++});$('#vocabCount').textContent=`${n} Wortpaar${n===1?'':'e'}`});
+  $('#weatherToggle').addEventListener('click',e=>{const on=$('#hero').classList.toggle('night');e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'☀ Tagesstimmung':'☾ Abendstimmung';e.currentTarget.setAttribute('aria-label',on?'Tagesstimmung':'Abendstimmung')});
+  const search=$('#vocabSearch'),rows=$('#vocabTable tbody tr');let vocabFilter='all';
+  function filterWords(){const term=search.value.trim().toLocaleLowerCase('de');let n=0;rows.forEach(row=>{const show=(vocabFilter==='all'||row.dataset.source===vocabFilter)&&row.dataset.words.toLocaleLowerCase('de').includes(term);row.hidden=!show;if(show)n++});$('#vocabCount').textContent=n+' Wortpaar'+(n===1?'':'e')}
+  search.addEventListener('input',filterWords);$('.vocab-filter').forEach(b=>b.addEventListener('click',()=>{vocabFilter=b.dataset.filter;$('.vocab-filter').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterWords()}));
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  const wordDeck=shuffle(rows.filter(r=>r.dataset.source==='sheet').map(r=>({front:r.cells[0].textContent,back:r.cells[1].textContent,note:r.cells[2].textContent})));let wordIndex=0;
+  function showWord(){const w=wordDeck[wordIndex];$('#wordPrompt').textContent=(wordIndex+1)+' / '+wordDeck.length+' · Welches Wort passt zu „'+w.front+'“?';const box=$('#wordOptions');box.replaceChildren();$('#wordFeedback').textContent='';const options=shuffle([w,...shuffle(wordDeck.filter(x=>x!==w)).slice(0,2)]);options.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=o.back;b.addEventListener('click',()=>{[...box.children].forEach(x=>x.classList.remove('correct','wrong','selected'));b.classList.add('selected',o===w?'correct':'wrong');$('#wordFeedback').textContent=o===w?'Richtig. '+w.note:'Versuch es noch einmal.'});box.append(b)})}
+  $('#nextWord').addEventListener('click',()=>{wordIndex=(wordIndex+1)%wordDeck.length;if(wordIndex===0)shuffle(wordDeck);showWord()});showWord();
   const listenText=$('#listenText').innerText;$('#listenBtn').addEventListener('click',()=>{const transcript=$('#transcript');transcript.hidden=false;if(!('speechSynthesis' in window)){transcript.scrollIntoView({behavior:'smooth'});return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(listenText);utterance.lang='nl-NL';utterance.rate=.88;speechSynthesis.speak(utterance)});
   $$('.question').forEach(q=>$$('.answer',q).forEach(button=>button.addEventListener('click',()=>{if(q.dataset.answered)return;q.dataset.answered='true';button.classList.add('selected');const correct=button.dataset.value===q.dataset.correct;button.classList.add(correct?'correct':'wrong');const feedback=$('.feedback',q);feedback.textContent=correct?'Goed gehoord! Dat klopt.':'Nog niet. Kijk de uitleg bij deze etappe nog eens na.';if(!correct)$(`[data-value="${q.dataset.correct}"]`,q).classList.add('correct');updateScore()})));
   function updateScore(){const qs=$$('.question'),answered=qs.filter(q=>q.dataset.answered),correct=answered.filter(q=>$('.answer.selected',q)?.dataset.value===q.dataset.correct).length;$('#quizScore').textContent=answered.length===0?'0 von 6 beantwortet':`${correct} richtig · ${answered.length} von 6 beantwortet`}
@@ -252,7 +346,8 @@ ik loop langzamer dan de regen.</p><p class="poem-note">Eigenes Übungsgedicht f
   $$('.answers[data-inline] .answer').forEach(b=>b.addEventListener('click',()=>{const group=b.parentElement;$$('.answer',group).forEach(x=>x.classList.remove('selected','correct','wrong'));b.classList.add('selected',b.dataset.ok==='true'?'correct':'wrong');$('.feedback',group.parentElement).textContent=b.dataset.ok==='true'?'Precies: zouden + infinitief.':'Bij een hypothetische voorwaarde past hier zouden + infinitief.'}));
   const cards=[['Grammatik','had/was + …?','Partizip: Ik had gegeten · Ik was aangekomen.'],['Wortschatz','goesting = ?','zin · Lust oder Laune'],['Lesen','Was ist eine Kernaussage?','Der wichtigste Gedanke, der den ganzen Text trägt.'],['Gedicht','Wie beginnst du erfahrungsorientiert?','Mit deiner ersten Wirkung und konkreten Sinneseindrücken.'],['Conditionalis','zou / zouden + …?','Infinitiv: Ik zou gaan · Wij zouden blijven.'],['Hören','Erster Durchgang: worauf achten?','Thema und Situation erfassen.']];let cardIndex=0,flipped=false;
   function showCard(){const c=cards[cardIndex];$('#flashKind').textContent=c[0];$('#flashFront').textContent=c[1];$('#flashBack').textContent=c[2];$('#flashFront').hidden=flipped;$('#flashBack').hidden=!flipped;$('#flashcard').setAttribute('aria-label',flipped?'Antwort: '+c[2]:'Frage: '+c[1]+'. Karte umdrehen')}
-  function flip(){flipped=!flipped;showCard()}$('#flashcard').addEventListener('click',flip);$('#flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});$('#nextCard').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;flipped=false;showCard()});$('#prevCard').addEventListener('click',()=>{cardIndex=(cardIndex+cards.length-1)%cards.length;flipped=false;showCard()});$('#markDone').addEventListener('click',()=>{checks[5].checked=true;updateProgress();$('#conditionalis').scrollIntoView({behavior:'smooth'})});showCard();
+  function flip(){flipped=!flipped;showCard()}$('#flashcard').addEventListener('click',flip);$('#flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});$('#nextCard').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;flipped=false;showCard()});$('#prevCard').addEventListener('click',()=>{cardIndex=(cardIndex+cards.length-1)%cards.length;flipped=false;showCard()});showCard();
+  readHash();
 })();
 </script>
 </body>
